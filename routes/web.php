@@ -61,7 +61,7 @@ Route::get('/', function (Request $request) {
         })
         ->prepend([
             'key' => 'all',
-            'label' => 'All work',
+            'label' => 'All Systems',
             'url' => route('hub', array_filter(['search' => $search], fn ($value) => $value !== '')),
             'active' => $filter === 'all',
         ])

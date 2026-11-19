@@ -68,10 +68,5 @@
         <span class="fs-6 text-muted fw-semibold text-capitalize">{{ $department }}</span>
         <h5 class="card-title text-left pt-2">{{ $title }}</h5>
         <p class="card-text text-left">{{ $description }}</p>
-
-        {{-- <div class="border-top py-3 d-flex align-items-center gap-2 text-primary">
-            <span class="fw-semibold">Go to the portal</span>
-            <i class="ri-arrow-right-long-line fs-4 fw-normal"></i>
-        </div> --}}
     </div>
 </a>

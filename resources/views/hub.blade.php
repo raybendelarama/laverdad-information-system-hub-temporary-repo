@@ -127,7 +127,7 @@
 
 <body>
     <div class="container-fluid px-0 container-size d-flex flex-column">
-        <x-hub-navbar />
+        <x-partials.hub-navbar />
         <main class="flex-grow-1 d-flex flex-column container">
             <div class="row text-center py-4 my-4">
                 <p class="mb-0 display-6 fw-bold text-dark fst-inter">La Verdad System Portals</p>
@@ -159,7 +159,7 @@
                 </div>
             @endif
         </main>
-        <x-hub-footer />
+        <x-partials.hub-footer />
     </div>
 
     <x-back-to-top-button />
