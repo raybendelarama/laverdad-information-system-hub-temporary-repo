@@ -42,6 +42,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             .home-btn,
             .home-btn i,
             .home-btn span {
@@ -52,7 +53,7 @@
 @endonce
 
 <a href="https://web.uat.laverdad.edu.ph" rel="noopener noreferrer" aria-label="Home"
-    class="btn btn-link home-btn text-decoration-none text-light btn-sm px-4 rounded-pill">
+    class="btn btn-link home-btn text-decoration-none text-light btn-sm px-4  rounded-pill">
     <i class="ri-home-fill" aria-hidden="true"></i>
-    <span>HOME</span>
+    <span>GO BACK</span>
 </a>

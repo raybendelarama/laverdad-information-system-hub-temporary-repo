@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LVIS</title>
+    <title>La Verdad System Portals</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
@@ -126,18 +126,25 @@
 </head>
 
 <body>
-    <div class="container-fluid px-0 container-size d-flex flex-column">
+    <div class="container-fluid px-0 container-size d-flex flex-column bg-light">
         <x-partials.hub-navbar />
+        <x-partials.hub-hero :module-count="$moduleCount" :department-count="$departmentCount" />
         <main class="flex-grow-1 d-flex flex-column container">
-            <div class="row text-center py-4 my-4">
-                <p class="mb-0 display-6 fw-bold text-dark fst-inter">La Verdad System Portals</p>
-                <p class="mb-0 fs-6 text-dark fst-inter">The ultimate destination for all systems in one place.</p>
+            {{-- Section Header --}}
+            <div class="d-flex justify-content-between align-items-center py-4 my-4" id="system-portals">
+                <div class="d-flex flex-column">
+                    <h2>
+                        System Portals
+                    </h2>
+                </div>
             </div>
 
 
             <section class="container mb-4" aria-label="Search and filter systems">
-                <x-search-bar :search="$search" :filter="$filter" />
-                <x-tab-filter-section :filters="$filterTabs" />
+                <div class="d-flex flex-column flex-md-row align-items-stretch gap-2">
+                    <x-search-bar :search="$search" :filter="$filter" />
+                    <x-department-filter-dropdown :filters="$filterTabs" :search="$search" />
+                </div>
             </section>
 
             @if($systems->isNotEmpty())
@@ -145,16 +152,17 @@
                     @foreach($systems as $system)
                         <div class="col system-item">
                             <x-card-v3 title="{{ $system['title'] }}" department="{{ $system['department'] }}"
-                                description="{{ $system['description'] }}" href="{{ $system['link'] }}" />
+                                description="{{ $system['description'] }}" href="{{ $system['link'] }}"
+                                status="{{ $system['status'] }}" />
                         </div>
                     @endforeach
                 </div>
             @elseif($hasSystems)
-                <div class="row flex-grow-1 justify-content-center align-items-center">
+                <div class="row flex-grow-1 justify-content-center align-items-center text-muted" style="min-height: 50vh;">
                     No systems match your search or selected category.
                 </div>
             @else
-                <div class="row flex-grow-1 justify-content-center align-items-center">
+                <div class="row flex-grow-1 justify-content-center align-items-center text-muted" style="min-height: 50vh;">
                     No systems available at the moment.
                 </div>
             @endif

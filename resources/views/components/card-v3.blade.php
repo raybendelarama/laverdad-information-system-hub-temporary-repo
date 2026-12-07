@@ -3,7 +3,8 @@
     'department' => '',
     'description' => 'Description',
     'image' => null,
-    'href' => '#',
+    'href',
+    'status'
 ])
 
 @once
@@ -53,19 +54,23 @@
     </style>
 @endonce
 
-<a class="card card-v3 w-100 h-100 rounded-5 overflow-hidden text-decoration-none text-dark shadow" href="{{ $href }}">
+<a class="card card-v3 w-100 h-100 rounded-5 overflow-hidden text-decoration-none text-dark shadow"
+    href="{{ $status == 'pending' ? $href : "#" }}">
     <div class="ratio ratio-16x9">
-        <img class="w-100 h-100 object-fit-cover" src="{{ $image ?? asset('images/card-system-placeholder.svg') }}"
+        <img class="w-100 h-100 object-fit-cover"
+            src="{{ $status == 'published' ? $image ?? asset('images/no-image-available-cover.png') : asset('images/coming-soon-cover.png') }}"
             alt="">
-        <div
-            class="card-v3-content position-absolute top-0 start-0 w-100 h-100 d-flex align-items-end justify-content-center p-3 text-white">
-            <span class="btn btn-sm btn-primary rounded-pill px-2 py-1">
-                <span class="fw-semibold"><i class="ri-login-box-line fs-6"></i> Go to portal</span>
-            </span>
-        </div>
+        @if($status === 'published')
+            <div
+                class="card-v3-content position-absolute top-0 start-0 w-100 h-100 d-flex align-items-end justify-content-center p-3 text-white">
+                <span class="btn btn-sm btn-primary rounded-pill px-2 py-1">
+                    <span class="fw-semibold"><i class="ri-login-box-line fs-6"></i> Go to portal</span>
+                </span>
+            </div>
+        @endif
     </div>
     <div class="card-body px-4 text-dark">
-        <span class="fs-6 text-muted fw-semibold text-capitalize">{{ $department }}</span>
+        <span class="text-muted fw-semibold text-uppercase" style="font-size: .8rem">{{ $department }}</span>
         <h5 class="card-title text-left pt-2">{{ $title }}</h5>
         <p class="card-text text-left">{{ $description }}</p>
     </div>

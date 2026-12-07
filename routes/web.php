@@ -12,6 +12,7 @@ Route::get('/', function (Request $request) {
         ->sortBy('title')
         ->values();
     $hasSystems = $systems->isNotEmpty();
+    $moduleCount = $systems->count();
 
     $departments = $systems
         ->map(fn (array $system) => trim((string) ($system['department'] ?? '')))
@@ -61,7 +62,7 @@ Route::get('/', function (Request $request) {
         })
         ->prepend([
             'key' => 'all',
-            'label' => 'All Systems',
+            'label' => 'All',
             'url' => route('hub', array_filter(['search' => $search], fn ($value) => $value !== '')),
             'active' => $filter === 'all',
         ])
@@ -70,6 +71,9 @@ Route::get('/', function (Request $request) {
 
     return view('hub', [
         'systems' => $systems->values(),
+        'total' => $systems->count(),
+        'moduleCount' => $moduleCount,
+        'departmentCount' => $departments->count(),
         'hasSystems' => $hasSystems,
         'search' => $search,
         'filter' => $filter,
