@@ -34,5 +34,23 @@
         "link": "#",
         "image": "",
         "status": "pending"
+    },
+    {
+        "id": 5,
+        "title": "Payroll Management System",
+        "department": "Finance Department",
+        "description": "A system for managing employee payroll.",
+        "link": "#",
+        "image": "",
+        "status": "pending"
+    },
+    {
+        "id": 6,
+        "title": "Employee Self-Service Portal",
+        "department": "Human Resources Department",
+        "description": "A portal for employees to access their personal information and leave requests, payroll details and other HR-related services.",
+        "link": "#",
+        "image": "",
+        "status": "pending"
     }
 ]

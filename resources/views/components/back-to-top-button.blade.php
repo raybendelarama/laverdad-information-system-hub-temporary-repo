@@ -1,4 +1,4 @@
-<button type="button" id="back-to-top" class="btn btn-outline-dark rounded-pill back-to-top" aria-label="Back to top"
+<button type="button" id="back-to-top" class="btn btn-primary rounded-pill back-to-top" aria-label="Back to top"
     title="Back to top" hidden>
     <i class="ri-arrow-up-line" aria-hidden="true"></i>
     <span>Back to top</span>
@@ -7,7 +7,7 @@
     const backToTopButton = document.getElementById('back-to-top');
 
     function updateBackToTopButton() {
-        backToTopButton.hidden = window.scrollY <= window.innerHeight;
+        backToTopButton.hidden = window.scrollY <= window.innerHeight * .5; // 50vh
     }
 
     window.addEventListener('scroll', updateBackToTopButton, { passive: true });

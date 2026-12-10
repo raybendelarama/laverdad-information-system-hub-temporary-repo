@@ -76,7 +76,7 @@
                     <div class="col-6">
                         <div class="hub-hero-stat d-flex flex-column justify-content-center">
                             <span class="hub-hero-stat-value">{{ $departmentCount }}</span>
-                            <p class="hub-hero-stat-label">Departments</p>
+                            <p class="hub-hero-stat-label">Categories</p>
                         </div>
                     </div>
                 </div>

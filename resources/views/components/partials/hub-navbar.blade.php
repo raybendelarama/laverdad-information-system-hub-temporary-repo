@@ -27,7 +27,7 @@
 <nav class="hub-navbar d-flex justify-content-between align-items-center px-3 px-lg-4">
     <x-hub-brand />
     <div class="d-flex justify-content-end align-items-center mb-3 mb-md-0">
-        <x-hub-home-link />
+        <x-hub-back-link />
     </div>
 </nav>
 

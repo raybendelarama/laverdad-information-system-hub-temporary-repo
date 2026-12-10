@@ -2,16 +2,18 @@
     <style>
         .hub-brand-logo {
             width: 7.5rem;
-            transition: width .25s ease;
+            transition: width .25s ease, transform .50s ease;
+            transform: translateY(.8rem);
         }
 
         .hub-brand-logo-mobile {
             width: 18rem;
-            transition: width .25s ease;
+            transition: width .50s ease;
         }
 
         .hub-navbar.is-scrolled .hub-brand-logo {
             width: 5rem;
+            transform: translateY(0);
         }
 
         .hub-navbar.is-scrolled .hub-brand-logo-mobile {
